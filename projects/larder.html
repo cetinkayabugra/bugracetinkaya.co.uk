@@ -59,7 +59,7 @@
           <div><span class="eyebrow">Type</span><p>Personal project</p></div>
           <div><span class="eyebrow">Role</span><p>Product design &amp; full-stack development</p></div>
           <div><span class="eyebrow">Stack</span><p>React Native, Expo, TypeScript, Java, Spring Boot, PostgreSQL</p></div>
-          <div><span class="eyebrow">Status</span><p>App working as a demo. API in progress</p></div>
+          <div><span class="eyebrow">Source</span><p><a href="https://github.com/cetinkayabugra/larder" target="_blank" rel="noopener">App on GitHub ↗</a><br><a href="https://github.com/cetinkayabugra/larder-api" target="_blank" rel="noopener">API on GitHub ↗</a></p></div>
         </div>
       </div>
     </section>
@@ -154,9 +154,13 @@
         <div class="reveal">
           <p>
             The app runs as a full demo with invented data, and 14 automated tests cover its money
-            logic. I also tested the backend's SQL on a real PostgreSQL database. With 200
-            simultaneous £3 transfers from a £100 account, exactly 33 went through. After 5,000 more
-            random transfers, the books still balanced.
+            logic. The API has 13 tests of its own, 10 of them against a real PostgreSQL database, and
+            GitHub runs both sets on every push to main.
+          </p>
+          <p>
+            I also stress-tested the database rules. With 200 simultaneous £3 transfers from a £100
+            account, exactly 33 went through. After 5,000 more random transfers, the books still
+            balanced.
           </p>
           <p>Next: sign-in, then connecting the app to the API.</p>
           <ul class="cs-stack" style="margin-top:32px">
