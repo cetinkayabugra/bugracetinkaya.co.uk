@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Larder — Case Study | Bugra Cetinkaya, Software Engineer</title>
+  <meta name="description" content="Case study: Larder, a demo mobile bank built with React Native and TypeScript on a double-entry ledger, with a Java and PostgreSQL backend in progress.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="is-loading">
+
+  <div class="loader" aria-hidden="true">
+    <div class="loader__inner">
+      <span class="eyebrow">Case study</span>
+      <span class="loader__text">Larder</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <a href="../index.html" class="logo">
+      <span class="logo__mark">B</span>
+      <span class="logo__text">
+        <strong>Bugra Cetinkaya</strong>
+        <small>Software Engineer</small>
+      </span>
+    </a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="menu">
+      <span class="menu-toggle__label">Menu</span>
+      <span class="menu-toggle__bars"><i></i><i></i><i></i></span>
+    </button>
+  </header>
+
+  <nav class="menu" id="menu" aria-hidden="true">
+    <ul class="menu__list">
+      <li><a href="../index.html"><span>01</span>Home</a></li>
+      <li><a href="../index.html#work"><span>02</span>Case studies</a></li>
+      <li><a href="../index.html#about"><span>03</span>About</a></li>
+      <li><a href="../index.html#contact"><span>04</span>Contact</a></li>
+    </ul>
+    <p class="menu__foot small">© <span class="year"></span> Bugra Cetinkaya · Software Engineer</p>
+  </nav>
+
+  <main>
+    <!-- Intro -->
+    <section class="cs-hero">
+      <div class="wrapper">
+        <a href="../index.html#work" class="cs-back reveal">← All case studies</a>
+        <p class="eyebrow reveal">Case study · 2026</p>
+        <h1 class="display reveal">Larder — demo mobile bank on a double-entry ledger</h1>
+        <p class="lead reveal">
+          A working mobile banking app for a made-up bank. You can pay people, save into jars, set
+          budgets and freeze your card, and every pound is tracked by a double-entry ledger.
+        </p>
+
+        <div class="cs-meta reveal">
+          <div><span class="eyebrow">Type</span><p>Personal project</p></div>
+          <div><span class="eyebrow">Role</span><p>Product design &amp; full-stack development</p></div>
+          <div><span class="eyebrow">Stack</span><p>React Native, Expo, TypeScript, Java, Spring Boot, PostgreSQL</p></div>
+          <div><span class="eyebrow">Status</span><p>App working as a demo. API in progress</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hero screenshot -->
+    <section class="cs-shot" style="background:#6a1fe6">
+      <div class="cs-frame reveal">
+        <img src="../assets/projects/larder/desk-landing.jpg" alt="Larder's spending, home and savings jar screens">
+      </div>
+    </section>
+
+    <section class="cs-section">
+      <div class="wrapper cs-row">
+        <div class="reveal">
+          <p class="eyebrow">01 — Overview</p>
+          <h2>The brief</h2>
+        </div>
+        <div class="reveal">
+          <p>
+            Banking apps look simple, but the hard part is hidden: money must never appear, vanish or
+            move twice, even when a connection drops or someone taps Send twice.
+          </p>
+          <p>
+            I built Larder to work on that problem directly. The app came first, with its own ledger
+            inside. I'm now moving the ledger to a Java and PostgreSQL backend.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section">
+      <div class="wrapper cs-row">
+        <div class="reveal">
+          <p class="eyebrow">02 — Challenge</p>
+          <h2>Key considerations</h2>
+        </div>
+        <ul class="cs-list reveal">
+          <li><strong>Money that adds up</strong><span>Every movement has two sides that sum to zero, stored in whole pence so there are no rounding errors.</span></li>
+          <li><strong>Double taps and retries</strong><span>The same payment sent twice must only leave the account once.</span></li>
+          <li><strong>Two payments at once</strong><span>Simultaneous transfers must not spend the same balance twice.</span></li>
+          <li><strong>Scams</strong><span>Warnings have to say why they appeared, in words a customer can act on.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="cs-gallery">
+      <div class="wrapper">
+        <figure class="reveal" style="margin:0">
+          <div class="cs-frame"><img src="../assets/projects/larder/desk-ledger.jpg" alt="Payment review with a scam warning, beside the ledger"></div>
+          <figcaption class="cs-caption">Left: a payment review that explains its warnings. Right: both sides of every movement.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="cs-section">
+      <div class="wrapper cs-row">
+        <div class="reveal">
+          <p class="eyebrow">03 — Solution</p>
+          <h2>What was delivered</h2>
+        </div>
+        <ul class="cs-list reveal">
+          <li><strong>Mobile app</strong><span>Spending feed, savings jars with round-ups, category budgets, payments and card controls, from one TypeScript codebase.</span></li>
+          <li><strong>Double-entry ledger</strong><span>Entries are never edited, and balances can be rebuilt from them at any time.</span></li>
+          <li><strong>Idempotent payments</strong><span>Each form carries one key, so a retry returns the original result.</span></li>
+          <li><strong>Scam checks</strong><span>Flags new payees, payments over half the balance and phrases scammers use.</span></li>
+          <li><strong>Step-up confirmation</strong><span>Face ID or fingerprint is asked for again before money leaves.</span></li>
+          <li><strong>Ledger API (in progress)</strong><span>Spring Boot, with the key rules enforced by PostgreSQL itself.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="cs-gallery">
+      <div class="wrapper">
+        <figure class="reveal" style="margin:0">
+          <div class="cs-phones" style="grid-template-columns:repeat(4,1fr)">
+            <img src="../assets/projects/larder/mob-home.jpg" alt="Mobile — home">
+            <img src="../assets/projects/larder/mob-spending.jpg" alt="Mobile — spending">
+            <img src="../assets/projects/larder/mob-jars.jpg" alt="Mobile — savings jars">
+            <img src="../assets/projects/larder/mob-card.jpg" alt="Mobile — card controls">
+          </div>
+          <figcaption class="cs-caption">Home, spending, savings jars and card controls.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="cs-section">
+      <div class="wrapper cs-row">
+        <div class="reveal">
+          <p class="eyebrow">04 — Outcome</p>
+          <h2>The result</h2>
+        </div>
+        <div class="reveal">
+          <p>
+            The app runs as a full demo with invented data, and 14 automated tests cover its money
+            logic. I also tested the backend's SQL on a real PostgreSQL database. With 200
+            simultaneous £3 transfers from a £100 account, exactly 33 went through. After 5,000 more
+            random transfers, the books still balanced.
+          </p>
+          <p>Next: sign-in, then connecting the app to the API.</p>
+          <ul class="cs-stack" style="margin-top:32px">
+            <li>React Native</li>
+            <li>Expo</li>
+            <li>TypeScript</li>
+            <li>Zustand</li>
+            <li>Jest</li>
+            <li>Java 21</li>
+            <li>Spring Boot</li>
+            <li>PostgreSQL</li>
+            <li>Flyway</li>
+            <li>Testcontainers</li>
+            <li>GitHub Actions</li>
+          </ul>
+          <p class="small" style="margin-top:32px">Larder is a fictional bank. It holds no real money or customer data.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrapper cs-nextproj reveal">
+        <span class="eyebrow" style="margin:0">Next case study</span>
+        <a href="xage-ink.html">Xage Ink <b>→</b></a>
+      </div>
+    </section>
+
+    <!-- Next -->
+    <section class="cs-next" id="contact">
+      <div class="wrapper reveal">
+        <p class="eyebrow">Hiring?</p>
+        <h2 class="display display--xl">
+          <a href="mailto:contact@bugracetinkaya.co.uk" class="cta__link">Let’s <span class="nowrap">talk<span class="arrow">→</span></span></a>
+        </h2>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrapper footer__bottom" style="margin-top:0;border-top:0;padding-top:0">
+      <p class="small">© <span class="year"></span> Bugra Cetinkaya.</p>
+      <p class="small"><a href="../index.html">Back to homepage</a></p>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
